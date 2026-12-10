@@ -1,0 +1,28 @@
+name: Publish MO2 Zip Release
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/release.yml'
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: FollowerSpellGuard-MO2
+          run-id: 48603263659
+          repository: cloakanddaggers1s-spec/FollowerSpellGuard
+          github-token: ${{ github.token }}
+      - name: Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: FollowerSpellGuard v1.0.0
+          files: FollowerSpellGuard-MO2.zip
